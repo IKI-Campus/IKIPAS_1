@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 
   <!-- Polyfill & Shim for sandbox iframe fetch property assignment -->
   <script>
@@ -147,24 +147,65 @@
       </div>
 
     </div>
+  </header>
 
-    <!-- Mobile Drawer Menu -->
-    <div class="mobile-drawer" id="mobileDrawer">
-      <nav class="mobile-nav-links">
-        <a href="#home" class="mobile-nav-link" onclick="closeMobileMenu()" data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</a>
-        <a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()" data-ar="من نحن" data-fr="À propos" data-en="About Us">من نحن</a>
-        <a href="#books" class="mobile-nav-link" onclick="closeMobileMenu()" data-ar="الكتب" data-fr="Livres" data-en="Books">الكتب</a>
-        <a href="#team" class="mobile-nav-link" onclick="closeMobileMenu()" data-ar="الفريق" data-fr="Équipe" data-en="Team">الفريق</a>
-        <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()" data-ar="تواصل معنا" data-fr="Contact" data-en="Contact">تواصل معنا</a>
-      </nav>
-      <div class="mobile-contact-cta">
-        <a href="https://wa.me/212700635666" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-full">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-          <span data-ar="تواصل عبر WhatsApp" data-fr="Contacter via WhatsApp" data-en="Chat via WhatsApp">تواصل عبر WhatsApp</span>
-        </a>
+  <!-- Mobile Drawer Backdrop Overlay -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileMenu()"></div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-top">
+      <div class="mobile-drawer-brand">
+        <img src="images/logo-ikipas.jpg" alt="IKIPAS" class="mobile-drawer-logo" onerror="handleImageError(this)">
+        <div class="brand-meta">
+          <span class="brand-text">IKIPAS</span>
+          <span class="brand-subtext" data-ar="المنصة التعليمية والتوجيهية" data-fr="Plateforme Éducative" data-en="EdTech Platform">المنصة التعليمية والتوجيهية</span>
+        </div>
+      </div>
+      <button type="button" class="mobile-drawer-close" onclick="closeMobileMenu()" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Language Selector inside Mobile Drawer -->
+    <div class="mobile-lang-section">
+      <span class="mobile-lang-heading" data-ar="اللغة / Language" data-fr="Langue / Language" data-en="Language / اللغة">اللغة:</span>
+      <div class="mobile-lang-pills">
+        <button type="button" class="mobile-lang-pill active" id="mob-btn-ar" onclick="setLanguage('ar'); closeMobileMenu();">العربية (AR)</button>
+        <button type="button" class="mobile-lang-pill" id="mob-btn-fr" onclick="setLanguage('fr'); closeMobileMenu();">Français (FR)</button>
+        <button type="button" class="mobile-lang-pill" id="mob-btn-en" onclick="setLanguage('en'); closeMobileMenu();">English (EN)</button>
       </div>
     </div>
-  </header>
+
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-nav-link active" onclick="closeMobileMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</span>
+      </a>
+      <a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span data-ar="من نحن" data-fr="À propos" data-en="About Us">من نحن</span>
+      </a>
+      <a href="#books" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span data-ar="الكتب" data-fr="Livres" data-en="Books">الكتب</span>
+      </a>
+      <a href="#team" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span data-ar="الفريق" data-fr="Équipe" data-en="Team">الفريق</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span data-ar="تواصل معنا" data-fr="Contact" data-en="Contact">تواصل معنا</span>
+      </a>
+    </nav>
+    <div class="mobile-contact-cta">
+      <a href="https://wa.me/212700635666" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-full">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span data-ar="تواصل عبر WhatsApp" data-fr="Contacter via WhatsApp" data-en="Chat via WhatsApp">تواصل عبر WhatsApp</span>
+      </a>
+    </div>
+  </div>
 
   <!-- MAIN CONTENT -->
   <main>
@@ -295,6 +336,55 @@
       </div>
     </section>
 
+    <!-- TRUST & IMPACT METRICS STRIP -->
+    <section class="trust-metrics-strip" aria-label="IKIPAS Metrics and Trust Indicators">
+      <div class="container">
+        <div class="metrics-grid">
+          
+          <div class="metric-item">
+            <div class="metric-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <div class="metric-content">
+              <div class="metric-number">3 <span class="metric-plus" data-ar="مواد" data-fr="Matières" data-en="Subjects">مواد</span></div>
+              <p class="metric-label" data-ar="إصدارات تخصصية للبكالوريا" data-fr="Éditions Spécialisées Bac" data-en="Bac Specialty Editions">إصدارات تخصصية للبكالوريا</p>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="metric-content">
+              <div class="metric-number">100%</div>
+              <p class="metric-label" data-ar="مطابقة للمنهاج المغربي الرسمي" data-fr="Conforme au Programme Marocain" data-en="Official Curriculum Aligned">مطابقة للمنهاج المغربي الرسمي</p>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="metric-content">
+              <div class="metric-number">24 – 48h</div>
+              <p class="metric-label" data-ar="توصيل لجميع المدن المغربية 🇲🇦" data-fr="Livraison Partout au Maroc 🇲🇦" data-en="Delivery Across Morocco 🇲🇦">توصيل لجميع المدن المغربية 🇲🇦</p>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="metric-content">
+              <div class="metric-number"><span data-ar="خبراء ومختصون" data-fr="Experts & Spécialistes" data-en="Experts & Specialists">خبراء ومختصون</span></div>
+              <p class="metric-label" data-ar="تأطير وتوجيه مستمر ومخصص" data-fr="Accompagnement et Orientation" data-en="Continuous Guidance Support">تأطير وتوجيه مستمر ومخصص</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
 
     <!-- ABOUT SECTION -->
     <section id="about" class="section about-section">
@@ -417,11 +507,30 @@
           </p>
         </div>
 
+        <!-- Subject Filter Tabs -->
+        <div class="books-filter-bar" role="tablist" aria-label="Book Subject Filter">
+          <button type="button" class="filter-tab active" data-filter="all" onclick="filterBooks('all')" role="tab" aria-selected="true">
+            <span data-ar="جميع الكتب (3)" data-fr="Tous les livres (3)" data-en="All Books (3)">جميع الكتب (3)</span>
+          </button>
+          <button type="button" class="filter-tab" data-filter="math" onclick="filterBooks('math')" role="tab" aria-selected="false">
+            <span class="filter-dot dot-blue"></span>
+            <span data-ar="الرياضيات" data-fr="Mathématiques" data-en="Mathematics">الرياضيات</span>
+          </button>
+          <button type="button" class="filter-tab" data-filter="physics" onclick="filterBooks('physics')" role="tab" aria-selected="false">
+            <span class="filter-dot dot-cyan"></span>
+            <span data-ar="الفيزياء والكيمياء" data-fr="Physique-Chimie" data-en="Physics & Chemistry">الفيزياء والكيمياء</span>
+          </button>
+          <button type="button" class="filter-tab" data-filter="svt" onclick="filterBooks('svt')" role="tab" aria-selected="false">
+            <span class="filter-dot dot-purple"></span>
+            <span data-ar="علوم الحياة والأرض" data-fr="SVT" data-en="Life & Earth Sciences">علوم الحياة والأرض</span>
+          </button>
+        </div>
+
         <!-- Books Grid -->
-        <div class="books-grid">
+        <div class="books-grid" id="booksGrid">
           
           <!-- BOOK 1: MATHÉMATIQUES -->
-          <article class="book-card" id="card-math">
+          <article class="book-card" id="card-math" data-category="math">
             <div class="book-card-inner">
               <div class="book-cover-wrap">
                 <div class="cover-shine-effect"></div>
@@ -466,7 +575,7 @@
           </article>
 
           <!-- BOOK 2: PHYSIQUE-CHIMIE -->
-          <article class="book-card" id="card-physics">
+          <article class="book-card" id="card-physics" data-category="physics">
             <div class="book-card-inner">
               <div class="book-cover-wrap">
                 <div class="cover-shine-effect"></div>
@@ -511,7 +620,7 @@
           </article>
 
           <!-- BOOK 3: SVT -->
-          <article class="book-card" id="card-svt">
+          <article class="book-card" id="card-svt" data-category="svt">
             <div class="book-card-inner">
               <div class="book-cover-wrap">
                 <div class="cover-shine-effect"></div>
@@ -561,6 +670,69 @@
     </section>
 
 
+    <!-- WHY CHOOSE IKIPAS (ميزات ومنهجية IKIPAS) -->
+    <section class="section why-ikipas-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-badge-wrap">
+            <span class="section-pill" data-ar="المنهجية والتميز" data-fr="Méthodologie & Excellence" data-en="Methodology & Excellence">المنهجية والتميز</span>
+          </div>
+          <h2 class="section-title" data-ar="لماذا يختار التلاميذ منصة وكتب IKIPAS؟" data-fr="Pourquoi choisir la plateforme et les livres IKIPAS ?" data-en="Why Students Choose IKIPAS Platform & Books?">
+            لماذا يختار التلاميذ منصة وكتب IKIPAS؟
+          </h2>
+          <p class="section-desc" 
+             data-ar="منظومة متكاملة تجمع بين الكتب التعليمية المركزة والتوجيه الأكاديمي المتخصص لضمان أعلى مستويات الفهم والتفوق."
+             data-fr="Un écosystème complet alliant manuels pédagogiques ciblés et orientation académique personnalisée pour garantir l'excellence."
+             data-en="A comprehensive ecosystem combining focused educational textbooks and specialized academic guidance for student success.">
+            منظومة متكاملة تجمع بين الكتب التعليمية المركزة والتوجيه الأكاديمي المتخصص لضمان أعلى مستويات الفهم والتفوق.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          
+          <div class="pillar-card">
+            <div class="pillar-number">01</div>
+            <div class="pillar-icon-box icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            </div>
+            <h3 class="pillar-title" data-ar="تنظيم وهيكلة الدروس" data-fr="Structure Claire des Cours" data-en="Clear Lesson Structuring">تنظيم وهيكلة الدروس</h3>
+            <p class="pillar-text" data-ar="تقديم المفاهيم والقوانين والتعاريف الأساسية بشكل منظم ومباشر دون حشو لتسهيل الحفظ والاستيعاب السريع." data-fr="Présentation des concepts et lois clés de manière structurée et directe pour faciliter la mémorisation et la compréhension rapide." data-en="Structured and concise presentation of key concepts and formulas to facilitate quick understanding.">تقديم المفاهيم والقوانين والتعاريف الأساسية بشكل منظم ومباشر دون حشو لتسهيل الحفظ والاستيعاب السريع.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-number">02</div>
+            <div class="pillar-icon-box icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <h3 class="pillar-title" data-ar="تدرج بيداغوجي ذكي" data-fr="Progression Pédagogique" data-en="Smart Pedagogical Flow">تدرج بيداغوجي ذكي</h3>
+            <p class="pillar-text" data-ar="الانتقال السلس من التطبيق المباشر للقواعد إلى مسائل الامتحانات الوطنية المعقدة لبناء ثقة التلميذ خطوة بخطوة." data-fr="Transition progressive des applications directes aux problèmes d'examen national pour forger la confiance pas à pas." data-en="Smooth progression from direct applications to complex national exam questions to build confidence.">الانتقال السلس من التطبيق المباشر للقواعد إلى مسائل الامتحانات الوطنية المعقدة لبناء ثقة التلميذ خطوة بخطوة.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-number">03</div>
+            <div class="pillar-icon-box icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </div>
+            <h3 class="pillar-title" data-ar="توجيه دراسي ومهني" data-fr="Orientation & Conseil" data-en="Academic & Career Guidance">توجيه دراسي ومهني</h3>
+            <p class="pillar-text" data-ar="استشارات متخصصة ومرافقة مستمرة تساعدك على فهم ميولاتك واختيار المدارس العليا والكليات الأنسب لطموحك." data-fr="Conseils personnalisés et accompagnement continu pour choisir les filières et grandes écoles adaptées à vos ambitions." data-en="Expert counseling and guidance to help you choose the best higher education tracks for your ambitions.">استشارات متخصصة ومرافقة مستمرة تساعدك على فهم ميولاتك واختيار المدارس العليا والكليات الأنسب لطموحك.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-number">04</div>
+            <div class="pillar-icon-box icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="pillar-title" data-ar="تواصل ومتابعة مباشرة" data-fr="Suivi Direct & Continu" data-en="Direct WhatsApp Follow-up">تواصل ومتابعة مباشرة</h3>
+            <p class="pillar-text" data-ar="قنوات تواصل سريعة ومفتوحة عبر WhatsApp مع المشرفين والأساتذة لتلقي الاستفسارات ومتابعة الطلبات." data-fr="Canaux de communication directs sur WhatsApp avec l'équipe pour répondre à vos questions et suivre vos commandes." data-en="Fast and open communication channels via WhatsApp for queries and continuous support.">قنوات تواصل سريعة ومفتوحة عبر WhatsApp مع المشرفين والأساتذة لتلقي الاستفسارات ومتابعة الطلبات.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
     <!-- TEAM SECTION (فريق IKIPAS) -->
     <section id="team" class="section team-section">
       <div class="container">
@@ -590,7 +762,7 @@
               <div class="team-photo-wrap">
                 <div class="team-img-glow"></div>
                 <img src="images/samir.jpg" alt="أستاذ سمير" class="team-img" onerror="handleImageError(this)">
-                <span class="team-badge badge-dr" data-ar="دكتوراه في التوجيه" data-fr="Doctorat en Orientation" data-en="PhD in Guidance">دكتوراه في التوجيه</span>
+                <span class="team-badge badge-member" data-ar="عضو فريق IKIPAS" data-fr="Membre Équipe IKIPAS" data-en="IKIPAS Team Member">عضو فريق IKIPAS</span>
               </div>
               <div class="team-body">
                 <div class="team-name-wrap">
@@ -601,10 +773,10 @@
                 </div>
                 <span class="team-role" data-ar="متخصص في مجال التوجيه" data-fr="Spécialiste en Orientation" data-en="Guidance Specialist">متخصص في مجال التوجيه</span>
                 <p class="team-bio" 
-                   data-ar="أستاذ سمير متخصص في مجال التوجيه، ويتميز بتكوين أكاديمي وخبرة في مواكبة التلاميذ والطلبة في اختيار المسارات الدراسية والمهنية المناسبة. حاصل على دراسة دكتوراه في مجال التوجيه، ويحرص على تقديم توجيه مبني على المعرفة والتحليل وفهم احتياجات كل طالب."
-                   data-fr="Pr. Samir est spécialiste dans le domaine de l'orientation, fort d'une formation académique et d'une expertise éprouvée dans l'accompagnement des élèves et étudiants dans le choix des filières appropriées. Titulaire d'études doctorales en orientation, il veille à offrir un conseil fondé sur la connaissance, l'analyse et la compréhension des besoins de chaque étudiant."
-                   data-en="Professor Samir specializes in orientation, with academic training and extensive experience in guiding students toward the right academic and professional tracks. With doctoral studies in orientation, he provides guidance grounded in knowledge, analysis, and individual student needs.">
-                  أستاذ سمير متخصص في مجال التوجيه، ويتميز بتكوين أكاديمي وخبرة في مواكبة التلاميذ والطلبة في اختيار المسارات الدراسية والمهنية المناسبة. حاصل على دراسة دكتوراه في مجال التوجيه، ويحرص على تقديم توجيه مبني على المعرفة والتحليل وفهم احتياجات كل طالب.
+                   data-ar="أستاذ سمير متخصص في مجال التوجيه، ويتميز بتكوين أكاديمي وخبرة في مواكبة التلاميذ والطلبة في اختيار المسارات الدراسية والمهنية المناسبة، ويحرص على تقديم توجيه مبني على المعرفة والتحليل وفهم احتياجات كل طالب."
+                   data-fr="Pr. Samir est spécialiste dans le domaine de l'orientation, fort d'une formation académique et d'une expertise éprouvée dans l'accompagnement des élèves et étudiants dans le choix des filières appropriées. Il veille à offrir un conseil fondé sur la connaissance, l'analyse et la compréhension des besoins de chaque étudiant."
+                   data-en="Professor Samir specializes in orientation, with academic background and extensive experience in guiding students toward the right academic and professional tracks, dedicated to providing insightful and personalized mentorship.">
+                  أستاذ سمير متخصص في مجال التوجيه، ويتميز بتكوين أكاديمي وخبرة في مواكبة التلاميذ والطلبة في اختيار المسارات الدراسية والمهنية المناسبة، ويحرص على تقديم توجيه مبني على المعرفة والتحليل وفهم احتياجات كل طالب.
                 </p>
                 <div class="team-phone-box">
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -779,6 +951,7 @@
                     <label for="fullname" class="form-label" data-ar="الاسم الكامل *" data-fr="Nom complet *" data-en="Full Name *">الاسم الكامل *</label>
                     <div class="input-wrap">
                       <input type="text" id="fullname" name="fullname" class="form-input" 
+                             autocomplete="name" autocapitalize="words" inputmode="text"
                              data-placeholder-ar="مثال: يوسف العلمي" 
                              data-placeholder-fr="Ex: Youssef El Alami" 
                              data-placeholder-en="Ex: Youssef El Alami"
@@ -791,6 +964,7 @@
                     <label for="city" class="form-label" data-ar="المدينة *" data-fr="Ville *" data-en="City *">المدينة *</label>
                     <div class="input-wrap">
                       <input type="text" id="city" name="city" class="form-input" 
+                             autocomplete="address-level2" inputmode="text"
                              data-placeholder-ar="مثال: الدار البيضاء، الرباط، مراكش..." 
                              data-placeholder-fr="Ex: Casablanca, Rabat, Marrakech..." 
                              data-placeholder-en="Ex: Casablanca, Rabat, Marrakech..."
@@ -803,6 +977,7 @@
                     <label for="phoneNumber" class="form-label" data-ar="رقم الهاتف *" data-fr="Numéro de téléphone *" data-en="Phone Number *">رقم الهاتف *</label>
                     <div class="input-wrap">
                       <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" dir="ltr"
+                             autocomplete="tel" inputmode="tel"
                              data-placeholder-ar="06XX XX XX XX" 
                              data-placeholder-fr="06XX XX XX XX" 
                              data-placeholder-en="06XX XX XX XX"
@@ -810,25 +985,63 @@
                     </div>
                   </div>
 
-                  <!-- Book Selection -->
-                  <div class="form-group">
-                    <label for="bookType" class="form-label" data-ar="نوع الكتاب *" data-fr="Type de livre *" data-en="Book Type *">نوع الكتاب *</label>
-                    <div class="input-wrap select-wrap">
-                      <select id="bookType" name="bookType" class="form-select" required>
-                        <option value="" disabled selected data-ar="-- اختر الكتاب المطلوب --" data-fr="-- Sélectionnez un livre --" data-en="-- Select a book --">-- اختر الكتاب المطلوب --</option>
+                  <!-- Book Selection with Interactive Quick Chips -->
+                  <div class="form-group full-width">
+                    <label class="form-label" data-ar="اختر الكتاب أو العرض المفضل *" data-fr="Sélectionnez le livre ou le pack *" data-en="Select Book or Pack *">اختر الكتاب أو العرض المفضل *</label>
+                    
+                    <div class="book-quick-chips-grid">
+                      <button type="button" class="book-chip-card" data-book-val="الرياضيات: التحضير للبكالوريا" onclick="selectBookChip(this, 'الرياضيات: التحضير للبكالوريا')">
+                        <span class="chip-icon">📐</span>
+                        <div class="chip-details">
+                          <span class="chip-name" data-ar="الرياضيات: التحضير للبكالوريا" data-fr="Mathématiques : Préparation au Bac" data-en="Mathematics : Bac Preparation">الرياضيات: التحضير للبكالوريا</span>
+                        </div>
+                      </button>
+
+                      <button type="button" class="book-chip-card" data-book-val="الفيزياء والكيمياء: التحضير للبكالوريا" onclick="selectBookChip(this, 'الفيزياء والكيمياء: التحضير للبكالوريا')">
+                        <span class="chip-icon">⚗️</span>
+                        <div class="chip-details">
+                          <span class="chip-name" data-ar="الفيزياء والكيمياء: التحضير للبكالوريا" data-fr="Physique-Chimie : Préparation au Bac" data-en="Physics-Chemistry : Bac Preparation">الفيزياء والكيمياء: التحضير للبكالوريا</span>
+                        </div>
+                      </button>
+
+                      <button type="button" class="book-chip-card" data-book-val="علوم الحياة والأرض: التحضير للبكالوريا" onclick="selectBookChip(this, 'علوم الحياة والأرض: التحضير للبكالوريا')">
+                        <span class="chip-icon">🧬</span>
+                        <div class="chip-details">
+                          <span class="chip-name" data-ar="علوم الحياة والأرض: التحضير للبكالوريا" data-fr="SVT : Préparation au Bac" data-en="Life & Earth Sciences : Bac Preparation">علوم الحياة والأرض: التحضير للبكالوريا</span>
+                        </div>
+                      </button>
+
+                      <button type="button" class="book-chip-card chip-featured active" data-book-val="باقة الكتب الثلاثة (Maths + PC + SVT)" onclick="selectBookChip(this, 'باقة الكتب الثلاثة (Maths + PC + SVT)')">
+                        <span class="chip-icon">⭐</span>
+                        <div class="chip-details">
+                          <span class="chip-name" data-ar="باقة الكتب الثلاثة (Maths + PC + SVT)" data-fr="Pack 3 Livres (Maths + PC + SVT)" data-en="3-Book Pack (Maths + PC + SVT)">باقة الكتب الثلاثة (Maths + PC + SVT)</span>
+                        </div>
+                      </button>
+                    </div>
+
+                    <!-- Hidden Select for native form compatibility -->
+                    <div class="input-wrap select-wrap mt-2">
+                      <select id="bookType" name="bookType" class="form-select" onchange="syncSelectToChips()" required>
+                        <option value="" disabled data-ar="-- أو اختر من القائمة --" data-fr="-- Ou choisir dans la liste --" data-en="-- Or select from list --">-- أو اختر من القائمة --</option>
+                        <option value="باقة الكتب الثلاثة (Maths + PC + SVT)" selected data-ar="باقة الكتب الثلاثة كاملة (Maths + PC + SVT)" data-fr="Pack Complet (Maths + PC + SVT)" data-en="Complete Pack (Maths + PC + SVT)">باقة الكتب الثلاثة كاملة (Maths + PC + SVT)</option>
                         <option value="الرياضيات: التحضير للبكالوريا" data-ar="الرياضيات: التحضير للبكالوريا" data-fr="Mathématiques : Préparation au Bac" data-en="Mathematics : Baccalaureate Preparation">الرياضيات: التحضير للبكالوريا</option>
                         <option value="الفيزياء والكيمياء: التحضير للبكالوريا" data-ar="الفيزياء والكيمياء: التحضير للبكالوريا" data-fr="Physique-Chimie : Préparation au Bac" data-en="Physics-Chemistry : Baccalaureate Preparation">الفيزياء والكيمياء: التحضير للبكالوريا</option>
                         <option value="علوم الحياة والأرض: التحضير للبكالوريا" data-ar="علوم الحياة والأرض: التحضير للبكالوريا" data-fr="SVT : Préparation au Bac" data-en="Life and Earth Sciences : Bac Preparation">علوم الحياة والأرض: التحضير للبكالوريا</option>
-                        <option value="باقة الكتب الثلاثة (Maths + PC + SVT)" data-ar="باقة الكتب الثلاثة كاملة (Maths + PC + SVT)" data-fr="Pack Complet (Maths + PC + SVT)" data-en="Complete Pack (Maths + PC + SVT)">باقة الكتب الثلاثة كاملة (Maths + PC + SVT)</option>
                       </select>
                     </div>
                   </div>
 
-                  <!-- Quantity -->
+                  <!-- Quantity with Stepper Controls for touch -->
                   <div class="form-group">
                     <label for="quantity" class="form-label" data-ar="الكمية *" data-fr="Quantité *" data-en="Quantity *">الكمية *</label>
-                    <div class="input-wrap">
-                      <input type="number" id="quantity" name="quantity" class="form-input" min="1" max="100" value="1" required>
+                    <div class="quantity-stepper-wrap">
+                      <button type="button" class="stepper-btn" id="btnQtyMinus" onclick="changeQuantity(-1)" aria-label="Decrease quantity">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </button>
+                      <input type="number" id="quantity" name="quantity" class="form-input quantity-input" min="1" max="100" value="1" inputmode="numeric" required>
+                      <button type="button" class="stepper-btn" id="btnQtyPlus" onclick="changeQuantity(1)" aria-label="Increase quantity">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </button>
                     </div>
                   </div>
 
@@ -956,6 +1169,25 @@
     </div>
   </footer>
 
+  <!-- Floating Mobile Quick Bar (for phones & tablets < 768px) -->
+  <aside class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Quick mobile actions">
+    <div class="mobile-bar-inner">
+      <a href="#books" class="mobile-bar-btn" id="mobBarBooks" aria-label="Explore books">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span data-ar="الكتب" data-fr="Livres" data-en="Books">الكتب</span>
+      </a>
+
+      <a href="#contact" class="mobile-bar-btn mobile-bar-primary" id="mobBarOrder" aria-label="Order book now">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        <span data-ar="طلب كتاب" data-fr="Commander" data-en="Order Book">طلب كتاب</span>
+      </a>
+
+      <a href="https://wa.me/212700635666" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn mobile-bar-wa" id="mobBarWa" aria-label="Direct WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span data-ar="واتساب" data-fr="WhatsApp" data-en="WhatsApp">واتساب</span>
+      </a>
+    </div>
+  </aside>
 
   <!-- BOOK DETAILS MODAL -->
   <div id="bookModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
@@ -974,6 +1206,22 @@
     </div>
   </div>
 
+
+  <!-- FLOATING WHATSAPP DESKTOP WIDGET -->
+  <div class="desktop-wa-widget" id="desktopWaWidget">
+    <div class="wa-tooltip-bubble" id="waTooltipBubble">
+      <div class="wa-tooltip-header">
+        <span class="wa-online-dot"></span>
+        <strong data-ar="فريق IKIPAS جاهز لمساعدتك" data-fr="L'équipe IKIPAS à votre écoute" data-en="IKIPAS team is online">فريق IKIPAS جاهز لمساعدتك</strong>
+      </div>
+      <p data-ar="مرحباً بك! هل لديك أي استفسار حول كتب البكالوريا أو خدمة التوصيل؟" data-fr="Bonjour ! Avez-vous des questions sur les livres du Bac ou la livraison ?" data-en="Hello! Do you have any questions about Baccalaureate books or delivery?">مرحباً بك! هل لديك أي استفسار حول كتب البكالوريا أو خدمة التوصيل؟</p>
+    </div>
+    <a href="https://wa.me/212700635666" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Direct WhatsApp Chat">
+      <span class="wa-float-pulse"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span class="wa-float-badge">1</span>
+    </a>
+  </div>
 
   <!-- Core JavaScript -->
   <script type="module" src="./script.js"></script>
